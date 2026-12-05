@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5d080c">
+  <title>Gifts for you!! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="home-page">
+  <main class="home-shell">
+    <section class="video-hero">
+      <div class="scrapbook-top">
+        <span class="mini-stamp">I ♥ YOU</span>
+        <span class="apple-heart" aria-hidden="true">♥</span>
+        <span class="hero-note">a little something<br>made with love</span>
+      </div>
+
+      <div class="video-paper">
+        <div class="ribbon" aria-hidden="true"></div>
+        <p class="section-kicker">for my favorite person</p>
+        <h1>Happy Birthday, my love <span>♡</span></h1>
+        <div class="video-frame">
+          <video id="birthday-video" controls playsinline preload="metadata" poster="assets/video/video-poster.jpg">
+            <source src="assets/video/birthday.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <div class="video-placeholder" id="video-placeholder">
+            <span class="play-heart">▶</span>
+            <strong>حطّي فيديو عيد الميلاد هنا</strong>
+            <small>assets/video/birthday.mp4</small>
+          </div>
+        </div>
+        <p class="video-caption">a little movie, just for you ♡</p>
+      </div>
+      <div class="hero-bottom-sticker">love you<br>to the moon & back</div>
+    </section>
+
+    <section class="gifts-section" aria-labelledby="gifts-title">
+      <div class="gift-heading">
+        <p class="section-kicker">three little surprises</p>
+        <h2 id="gifts-title">GIFTS FOR YOU!!</h2>
+        <p>اختار هديتك وافتحها يا حبيبي ♡</p>
+      </div>
+
+      <div class="gift-grid">
+        <a class="gift-card" href="gift-1.html" aria-label="افتح الهدية الأولى">
+          <span class="gift-box gift-one" aria-hidden="true"><i></i></span>
+          <strong>Gift no. 1</strong>
+          <small>open me ♡</small>
+        </a>
+        <a class="gift-card" href="gift-2.html" aria-label="افتح الهدية الثانية">
+          <span class="gift-box gift-two" aria-hidden="true"><i></i></span>
+          <strong>Gift no. 2</strong>
+          <small>open me ♡</small>
+        </a>
+        <a class="gift-card" href="gift-3.html" aria-label="افتح الهدية الثالثة">
+          <span class="gift-box gift-three" aria-hidden="true"><i></i></span>
+          <strong>Gift no. 3</strong>
+          <small>open me ♡</small>
+        </a>
+      </div>
+      <p class="gift-footer">click any gift to open <span>♥</span></p>
+    </section>
+  </main>
+
+
+  <script>
+    if (sessionStorage.getItem("birthdaySiteUnlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+    // The video uses native controls. Browsers generally require a tap before
+    // media with sound can start, so it intentionally does not autoplay.
+    const birthdayVideo = document.getElementById("birthday-video");
+    const videoPlaceholder = document.getElementById("video-placeholder");
+    birthdayVideo.addEventListener("loadedmetadata", () => {
+      videoPlaceholder.hidden = true;
+    });
+    birthdayVideo.addEventListener("error", () => {
+      videoPlaceholder.hidden = false;
+    });
+    birthdayVideo.addEventListener("play", () => {
+      videoPlaceholder.hidden = true;
+    });
+  </script>
+</body>
+</html>

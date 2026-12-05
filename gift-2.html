@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#65090e">
+  <title>Our memories ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="memory-page" data-gift="gift-2" data-track="assets/music/gift-2.mp3" data-track-name="أغنية الهدية رقم 2" data-autoplay="true">
+  <main class="memory-wrap">
+    <a class="memory-back" href="home.html">↩ Back to gifts</a>
+    <section class="memory-board">
+      <h1 class="memory-title">MEMORIES</h1>
+      <div class="string-line" aria-hidden="true"></div>
+      <div class="photo-line" id="photo-line">
+        <figure class="hanging-photo">
+          <span class="pin" aria-hidden="true"></span>
+          <img src="assets/photos/gift-2-1.jpg" alt="Memory photo 1">
+          <figcaption>our little moment ♡</figcaption>
+        </figure>
+        <figure class="hanging-photo">
+          <span class="pin" aria-hidden="true"></span>
+          <img src="assets/photos/gift-2-2.jpg" alt="Memory photo 2">
+          <figcaption>my favorite day</figcaption>
+        </figure>
+        <figure class="hanging-photo">
+          <span class="pin" aria-hidden="true"></span>
+          <img src="assets/photos/gift-2-3.jpg" alt="Memory photo 3">
+          <figcaption>just us</figcaption>
+        </figure>
+      </div>
+
+      <section class="letter-section">
+        <figure class="memory-main-photo">
+          <img src="assets/photos/gift-2-main.jpg" alt="Our favorite photo together">
+        </figure>
+        <article class="love-letter">
+          <p id="letter-text">اكتبي هنا الرسالة أو الكلام اللي تحبي توصليه له في الهدية دي.
+كل صفحة ليها كلامها وصورها وأغنيتها الخاصة ❤️</p>
+        </article>
+      </section>
+    </section>
+
+
+  </main>
+    <aside class="music-player" id="music-player" aria-label="مشغل الموسيقى">
+      <audio id="site-audio" preload="metadata"></audio>
+      <div class="music-player-top">
+        <span class="music-disc" aria-hidden="true">♫</span>
+        <div class="music-track-copy">
+          <strong id="track-title">أغنية الهدية رقم 2</strong>
+          <small id="track-status">جاري تجهيز أغنيتك ♡</small>
+        </div>
+        <button class="music-play" id="music-toggle" type="button" aria-label="تشغيل الموسيقى">▶</button>
+      </div>
+      <div class="music-timeline">
+        <span id="music-current">0:00</span>
+        <input id="music-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="تقدم الأغنية">
+        <span id="music-duration">0:00</span>
+      </div>
+      <div class="music-volume-row">
+        <button id="music-mute" type="button" aria-label="كتم الصوت">🔊</button>
+        <input id="music-volume" type="range" min="0" max="1" value="0.7" step="0.01" aria-label="مستوى الصوت">
+        <span class="volume-label">volume</span>
+      </div>
+    </aside>
+  <script src="memory.js"></script>
+  <script src="music-player.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+memory-board/* Shared scrapbook styling for the post-login pages */
+:root {
+  --wine: #65090e;
+  --wine-dark: #390509;
+  --red: #a51f2a;
+  --cream: #f2e5c9;
+  --paper: #eadcc0;
+  --rose: #dca2a0;
+  --ink: #4b1718;
+}
+* { box-sizing: border-box; }
+body.home-page, body.memory-page {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff5e7;
+  background:
+    radial-gradient(circle, rgba(255,239,213,.78) 1.7px, transparent 2.3px) 0 0 / 27px 27px,
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 34px),
+    linear-gradient(135deg, #790d13, #4c070c 65%, #700b12);
+  font-family: "Amiri", serif;
+}
+.home-shell { width: 100%; overflow: hidden; }
+.video-hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 25px 18px 70px;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(237,222,194,.10), rgba(237,222,194,.10)),
+    repeating-linear-gradient(45deg, transparent 0 30px, rgba(255,255,255,.025) 31px 32px);
+}
+.scrapbook-top {
+  width: min(100%, 850px);
+  height: 115px;
+  margin: 0 auto 12px;
+  position: relative;
+  color: var(--wine);
+}
+.mini-stamp {
+  position: absolute; top: 8px; left: 2%;
+  padding: 8px 13px; transform: rotate(-8deg);
+  color: #8c2225; background: #e9d9bd;
+  border: 2px double #8c7770; outline: 1px solid #e9d9bd;
+  font: 700 18px "DM Sans", sans-serif;
+}
+.apple-heart {
+  position: absolute; top: -4px; left: 44%;
+  width: 70px; height: 76px; display: grid; place-items: center;
+  color: #fff0ca; font-size: 47px;
+  background: radial-gradient(ellipse at 55% 40%, #b51e2d 0 48%, #690a12 70%);
+  border-radius: 48% 52% 52% 48%; transform: rotate(-16deg);
+}
+.hero-note {
+  position: absolute; top: 3px; right: 2%;
+  color: #f0d6c9; font: 700 22px "Caveat", cursive;
+  transform: rotate(7deg); text-align: center;
+}
+.video-paper {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(25px, 5vw, 48px);
+  color: var(--ink);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 30% 10%, rgba(255,255,255,.38), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(105,75,50,.035) 0 1px, transparent 1px 7px),
+    #e9dcc2;
+  border: 9px solid rgba(255,248,226,.55);
+  outline: 1px solid rgba(82,39,27,.28);
+  box-shadow: 0 14px 35px rgba(20,0,0,.35);
+}
+.video-paper::before, .video-paper::after {
+  content: ""; position: absolute; width: 90px; height: 24px;
+  background: rgba(255,248,232,.65); top: -10px;
+}
+.video-paper::before { left: 15%; transform: rotate(-7deg); }
+.video-paper::after { right: 13%; transform: rotate(6deg); }
+.ribbon {
+  position: absolute; left: -26px; top: 25px; width: 100px; height: 55px;
+  background: linear-gradient(160deg, #c93443, #710a17 70%);
+  transform: rotate(-22deg); border-radius: 6px 50% 8px 50%;
+  box-shadow: 0 4px 8px #3c090a55;
+}
+.ribbon::after {
+  content: ""; position: absolute; top: 30px; left: 12px;
+  width: 26px; height: 120px; background: linear-gradient(90deg,#8b111d,#c93a48,#790c18);
+  clip-path: polygon(0 0,100% 0,80% 100%,45% 84%,0 100%);
+}
+.section-kicker { margin: 0 0 5px; color: #9c5550; font: 700 20px "Caveat", cursive; }
+.video-paper h1 { margin: 0 0 18px; color: #71151b; font-size: clamp(25px,5vw,39px); }
+.video-paper h1 span { color: #b42635; }
+.video-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  overflow: hidden; background: #4b2620;
+  border: 7px solid #f8efdd; outline: 1px solid #bca78c;
+  box-shadow: 0 6px 18px #4a211d35;
+}
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #24100f; }
+.video-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 7px;
+  color: #f9e9d5; background: linear-gradient(135deg,#6d131b,#2f090d);
+  pointer-events: none;
+}
+.video-placeholder[hidden] { display: none; }
+.video-placeholder strong { font-size: clamp(16px,3vw,22px); }
+.video-placeholder small { font: 12px "DM Sans", sans-serif; opacity: .75; direction: ltr; }
+.play-heart { display: grid; place-items: center; width: 48px; height: 48px; padding-left: 3px; border-radius: 50%; color: white; background: #b42a37; }
+.video-caption { margin: 13px 0 0; color: #9b514b; font: 700 20px "Caveat", cursive; direction: ltr; }
+.hero-bottom-sticker {
+  position: absolute; right: max(5%, calc((100% - 850px)/2)); bottom: 13px;
+  color: #f2d9bd; font: 700 23px "Caveat", cursive; text-align: center;
+  transform: rotate(-7deg);
+}
+.gifts-section {
+  position: relative; padding: 52px 18px 45px; text-align: center;
+  background:
+    radial-gradient(circle, rgba(255,239,213,.78) 1.5px, transparent 2.1px) 0 0 / 27px 27px,
+    linear-gradient(145deg,#710b12,#47070b);
+  border-top: 5px double #d9b69a;
+}
+.gift-heading h2 {
+  margin: 0; color: #fff1df; font: 700 clamp(32px,7vw,53px) "Caveat", cursive;
+  text-shadow: 0 3px 0 #a43c42, 0 5px 13px #250306;
+  letter-spacing: 1px;
+}
+.gift-heading p:last-child { margin: 6px 0 25px; font-size: 19px; color: #f4d8ca; }
+.gift-grid {
+  width: min(100%, 850px); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(9px,3vw,25px);
+}
+.gift-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0; min-height: 205px; padding: 14px 8px;
+  color: #fff1e6; text-decoration: none;
+  background: rgba(35,0,4,.22); border: 1px solid rgba(255,224,205,.18);
+  border-radius: 12px; transition: transform .2s, background .2s, border-color .2s;
+}
+.gift-card:hover, .gift-card:focus-visible {
+  transform: translateY(-7px) rotate(-1deg); background: rgba(255,225,205,.10);
+  border-color: rgba(255,224,205,.55); outline: none;
+}
+.gift-card strong { margin-top: 9px; font: 700 18px "Caveat", cursive; }
+.gift-card small { color: #e7b9ae; font: 15px "Caveat", cursive; }
+.gift-box {
+  position: relative; display: block; width: clamp(72px,14vw,120px); height: clamp(65px,12vw,100px);
+  margin-top: 14px; background: linear-gradient(110deg,#7b0715,#bd3045 45%,#690611);
+  border: 2px solid #4a050c; border-radius: 7px 7px 11px 11px;
+  box-shadow: inset 7px 0 9px #ed697133, inset -7px 0 9px #2b000966, 0 10px 13px #21030677;
+}
+.gift-box::before {
+  content: ""; position: absolute; left: -8%; top: -17%; width: 116%; height: 24%;
+  background: linear-gradient(#d34a5a,#8e1424); border: 2px solid #560710; border-radius: 5px;
+}
+.gift-box::after {
+  content: ""; position: absolute; top: -37%; left: 36%; width: 29%; height: 35%;
+  border: 7px solid #d77b83; border-radius: 50% 50% 10% 50%; transform: rotate(25deg);
+  filter: drop-shadow(1px 2px 1px #31040a);
+}
+.gift-box i {
+  position: absolute; z-index: 1; top: -17%; left: 43%; width: 15%; height: 117%;
+  background: linear-gradient(90deg,#f1b3a6,#9b2633,#f0a69d);
+}
+.gift-two { filter: hue-rotate(-8deg) brightness(1.12); transform: scale(.95); }
+.gift-three { filter: hue-rotate(8deg) brightness(.92); transform: scale(1.03); }
+.gift-footer { margin: 28px 0 0; color: #f3d6c7; font: 700 22px "Caveat", cursive; direction: ltr; }
+.gift-footer span { color: #ed8790; }
+
+/* Memory page */
+.memory-wrap { width: min(100%, 900px); margin: 0 auto; padding: 22px 15px 55px; }
+.memory-back {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+  padding: 9px 17px; color: #651016; background: #f1e4ca; border-radius: 999px;
+  text-decoration: none; font-weight: 700; box-shadow: 0 3px 10px #24030655;
+}
+.memory-board {
+  position: relative; padding: 26px 15px 35px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 36px),
+    linear-gradient(145deg,#810f17,#4a080d);
+  border: 5px double #d9b58f; box-shadow: 0 12px 28px #21020566;
+}
+.memory-title {
+  margin: 0 0 28px; text-align: center; color: #fff0dc;
+  font: 700 clamp(32px,7vw,49px) "Caveat", cursive;
+  text-shadow: 0 3px 0 #ad4146; letter-spacing: 2px;
+}
+.string-line {
+  position: absolute; top: 115px; left: 5%; right: 5%; height: 2px;
+  background: #e9d6b6; transform: rotate(-1deg); box-shadow: 0 2px 3px #210205;
+}
+.photo-line {
+  position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(9px,3vw,25px); padding: 16px 3px 24px;
+}
+.hanging-photo {
+  position: relative; width: 100%; padding: 8px 8px 22px;
+  background: #f3e8d7; transform: rotate(var(--tilt, -3deg));
+  box-shadow: 0 7px 12px #20030577;
+}
+.hanging-photo:nth-child(2) { --tilt: 2deg; }
+.hanging-photo:nth-child(3) { --tilt: -1deg; }
+.hanging-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #d5c3a6; }
+.hanging-photo figcaption { padding-top: 5px; color: #682126; text-align: center; font: 16px "Caveat", cursive; }
+.pin {
+  position: absolute; z-index: 2; top: -20px; left: 50%; width: 17px; height: 43px;
+  transform: translateX(-50%) rotate(3deg); border-radius: 4px;
+  background: linear-gradient(90deg,#b77d43,#f1c98b,#a96e36);
+  box-shadow: 1px 2px 4px #1f0908aa;
+}
+.pin::after { content:""; position:absolute; top:4px; left:4px; width:9px; height:9px; border-radius:50%; background:#e8c28a; }
+.letter-section {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 17px; align-items: stretch; margin-top: 35px;
+}
+.memory-main-photo {
+  padding: 11px 11px 27px; background: #f4e8d6;
+  transform: rotate(-2deg); box-shadow: 0 8px 17px #21020577;
+}
+.memory-main-photo img { width: 100%; height: 100%; min-height: 250px; max-height: 360px; display:block; object-fit: cover; background:#d7c5a8; }
+.love-letter {
+  position: relative; padding: 25px 20px; color: #251b18;
+  background: #fffaf0; border: 8px dotted #f0e0cb;
+  text-align: center; align-self: center;
+}
+.love-letter::before { content: "To my favourite person, ♥"; display:block; margin-bottom: 12px; color:#8f1722; font:700 17px "Caveat",cursive; }
+.love-letter p { margin:0; font-size: clamp(15px,2vw,18px); line-height:1.9; white-space:pre-line; }
+.music-box {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;
+  margin: 22px auto 0; padding: 12px 16px; width: min(100%,500px);
+  background:#f1e3c9; color:#5e1017; border-radius:12px;
+}
+.music-box audio { width:100%; max-width:360px; height:38px; }
+.music-hint { margin:0; font-size:14px; text-align:center; color:#f2d4c4; }
+@media (max-width: 620px) {
+  .video-hero { padding: 13px 12px 62px; min-height: auto; }
+  .scrapbook-top { height: 85px; }
+  .mini-stamp { font-size: 14px; padding: 6px 9px; }
+  .apple-heart { left: 43%; width: 55px; height: 60px; font-size: 36px; }
+  .hero-note { font-size: 17px; }
+  .video-paper { padding: 25px 14px 20px; border-width: 6px; }
+  .ribbon { left:-18px; top:30px; width:65px; height:38px; }
+  .ribbon::after { height:85px; top:22px; width:20px; }
+  .video-frame { border-width: 4px; }
+  .hero-bottom-sticker { bottom: 12px; right: 6%; font-size: 18px; }
+  .gifts-section { padding: 38px 12px 35px; }
+  .gift-grid { gap: 8px; }
+  .gift-card { min-height: 155px; padding: 10px 4px; border-radius: 9px; }
+  .gift-card strong { font-size: 16px; }
+  .gift-card small { font-size: 13px; }
+  .gift-box { margin-top: 12px; }
+  .memory-wrap { padding: 14px 9px 35px; }
+  .memory-board { padding: 22px 9px 50px; }
+  .memory-title { margin-bottom: 25px; }
+  .string-line { top: 94px; }
+  .photo-line { gap: 8px; padding-top: 14px; }
+  .hanging-photo { padding: 5px 5px 16px; }
+  .pin { width: 13px; height: 35px; top:-17px; }
+  .pin::after { width:7px; height:7px; }
+  .hanging-photo figcaption { font-size: 13px; }
+  .letter-section { grid-template-columns: 1fr; gap: 19px; margin-top: 27px; }
+  .memory-main-photo { width: min(85%,330px); margin: 0 auto; }
+  .memory-main-photo img { min-height: 220px; max-height: 310px; }
+  .love-letter { padding: 20px 17px; }
+}
+@media (max-width: 370px) {
+  .gift-grid { gap: 5px; }
+  .gift-card { min-height: 140px; }
+  .gift-card strong { font-size: 14px; }
+  .photo-line { gap: 5px; }
+  .hanging-photo { padding: 4px 4px 13px; }
+}
+
+
+/* One consistent music player, reused on the landing page and every gift page */
+.music-player {
+  position: fixed; z-index: 20; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: min(calc(100% - 22px), 390px);
+  padding: 11px 14px 10px; direction: ltr; color: #fff3e5;
+  background: linear-gradient(145deg, rgba(105,9,18,.97), rgba(49,3,8,.98));
+  border: 1px solid rgba(255,224,198,.55); border-radius: 17px;
+  box-shadow: 0 8px 28px rgba(20,0,0,.42), inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+}
+.music-player-top { display:flex; align-items:center; gap:10px; }
+.music-disc {
+  flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center;
+  border-radius:50%; color:#ffe7d4; font-size:22px;
+  background: radial-gradient(circle at 35% 30%,#d96b75,#83101b 65%,#3c050a);
+  border:2px solid #e4b4a0; box-shadow:0 2px 6px #21020588;
+}
+.music-track-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.music-track-copy strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:700 15px "Amiri",serif; direction:rtl; text-align:left; }
+.music-track-copy small { color:#e5b9a8; font:11px "DM Sans",sans-serif; }
+.music-play, .music-volume-row button {
+  display:grid; place-items:center; border:1px solid rgba(255,232,214,.42);
+  color:#fff4e9; background:#a32938; cursor:pointer;
+}
+.music-play { width:40px; height:40px; border-radius:50%; font-size:15px; }
+.music-play:active { transform:scale(.95); }
+.music-timeline { display:flex; align-items:center; gap:8px; margin-top:7px; color:#f0cdbb; font:10px "DM Sans",sans-serif; }
+.music-timeline input, .music-volume-row input { min-width:0; accent-color:#f0b5a7; cursor:pointer; }
+.music-timeline input { flex:1; height:4px; }
+.music-volume-row { display:flex; align-items:center; gap:8px; margin-top:4px; }
+.music-volume-row button { width:25px; height:23px; border-radius:7px; font-size:12px; }
+.music-volume-row input { width:100px; height:4px; }
+.volume-label { color:#d7a99a; font:10px "DM Sans",sans-serif; }
+.music-player.is-playing .music-disc { animation: vinyl-spin 4s linear infinite; }
+@keyframes vinyl-spin { to { transform:rotate(360deg); } }
+
+@media (max-width: 390px) {
+  .music-player { padding:9px 11px 8px; }
+  .music-play { width:36px; height:36px; }
+  .music-volume-row input { width:85px; }
+}
